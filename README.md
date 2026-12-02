@@ -2,7 +2,9 @@
 
 A full-stack web app where students can report lost or found items on campus, search listings, submit claims and track them. Admins can manage all listings and claims and see basic statistics.
 
-**Live URL:** _add your deployed link here_
+**Live URL:** https://campus-lost-and-found-q4iv.onrender.com
+
+**GitHub:** https://github.com/jazzmitha/Campus-lost-and-found
 
 ## Tech Stack
 
@@ -91,7 +93,7 @@ Protected routes need the header `Authorization: Bearer <token>`.
 3. Run the collection with the Collection Runner. The 19 requests cover successful requests, invalid input, getting and updating items, submitting claims, unauthorized access (401) and forbidden access (403).
 4. To test the live app, change the `baseUrl` collection variable to your deployed URL.
 
-## Deployment (Render + MongoDB Atlas)
+## Deployment (Render + MongooDB Atlas)
 
 1. Create a free MongoDB Atlas cluster, add a database user, allow network access from `0.0.0.0/0`, and copy the connection string.
 2. Push this project to GitHub.
