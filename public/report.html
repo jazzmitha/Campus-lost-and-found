@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Item - Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main>
+    <form id="itemForm" class="box narrow">
+      <h1 id="formTitle">Report an item</h1>
+
+      <label for="type">I have...</label>
+      <select id="type" required>
+        <option value="lost">Lost an item</option>
+        <option value="found">Found an item</option>
+      </select>
+
+      <label for="title">Item name</label>
+      <input type="text" id="title" required maxlength="80">
+
+      <div class="row">
+        <div>
+          <label for="category">Category</label>
+          <select id="category" required><option value="">Select</option></select>
+        </div>
+        <div>
+          <label for="location">Location</label>
+          <select id="location" required><option value="">Select</option></select>
+        </div>
+      </div>
+
+      <label for="date">Date lost / found</label>
+      <input type="date" id="date" required>
+
+      <label for="description">Description</label>
+      <textarea id="description" required placeholder="Colour, brand, any marks..."></textarea>
+
+      <label for="image">Image (optional, max 1 MB)</label>
+      <input type="file" id="image" accept="image/*">
+      <img id="preview" class="hidden" alt="Preview" style="max-width:150px;margin-top:8px;border-radius:6px">
+
+      <button type="submit">Submit</button>
+      <p id="msg" class="msg"></p>
+    </form>
+  </main>
+
+  <script type="module" src="js/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main>
+    <form id="loginForm" class="box narrow">
+      <h1>Login</h1>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required minlength="6">
+
+      <button type="submit">Login</button>
+      <p id="msg" class="msg"></p>
+      <p class="muted">No account? <a href="register.html">Register here</a></p>
+    </form>
+  </main>
+
+  <script type="module">
+    import { api, saveLogin, showMessage } from './js/common.js';
+
+    const form = document.querySelector('#loginForm');
+    const msg = document.querySelector('#msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const data = await api('/auth/login', 'POST', {
+          email: form.elements.email.value,
+          password: form.elements.password.value,
+        });
+        saveLogin(data);
+        location.href = data.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+      } catch (err) {
+        showMessage(msg, err.message);
+      }
+    });
+  </script>
+</body>
+</html>

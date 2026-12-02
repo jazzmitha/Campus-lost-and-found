@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard - Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main>
+    <h1 id="welcome">My Dashboard</h1>
+    <p id="msg" class="msg"></p>
+
+    <section class="box">
+      <h2>My listings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Type</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="myItems"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>Claims on my items</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Claimed by</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="received"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="box">
+      <h2>My claims</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>My message</th><th>Submitted</th><th>Status</th></tr></thead>
+          <tbody id="myClaims"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

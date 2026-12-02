@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main>
+    <form id="registerForm" class="box narrow">
+      <h1>Create account</h1>
+      <label for="name">Full name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+
+      <label for="password">Password (min 6 characters)</label>
+      <input type="password" id="password" required minlength="6">
+
+      <label for="confirm">Confirm password</label>
+      <input type="password" id="confirm" required minlength="6">
+
+      <button type="submit">Register</button>
+      <p id="msg" class="msg"></p>
+      <p class="muted">Already registered? <a href="login.html">Login</a></p>
+    </form>
+  </main>
+
+  <script type="module">
+    import { api, saveLogin, showMessage } from './js/common.js';
+
+    const form = document.querySelector('#registerForm');
+    const msg = document.querySelector('#msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (form.elements.password.value !== form.elements.confirm.value) {
+        return showMessage(msg, 'Passwords do not match');
+      }
+
+      try {
+        const data = await api('/auth/register', 'POST', {
+          name: form.elements.name.value,
+          email: form.elements.email.value,
+          password: form.elements.password.value,
+        });
+        saveLogin(data);
+        location.href = 'dashboard.html';
+      } catch (err) {
+        showMessage(msg, err.message);
+      }
+    });
+  </script>
+</body>
+</html>

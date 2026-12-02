@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Details - Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+
+  <main>
+    <article id="details" class="box details">
+      <p class="muted">Loading...</p>
+    </article>
+
+    <!-- shown only when the user is allowed to claim -->
+    <form id="claimForm" class="box hidden">
+      <h2>Claim this item</h2>
+      <label for="message">Why is this yours? Give details only the owner would know.</label>
+      <textarea id="message" required minlength="10"></textarea>
+      <button type="submit">Submit claim</button>
+      <p id="msg" class="msg"></p>
+    </form>
+
+    <p id="info" class="muted"></p>
+  </main>
+
+  <script type="module" src="js/item.js"></script>
+</body>
+</html>
